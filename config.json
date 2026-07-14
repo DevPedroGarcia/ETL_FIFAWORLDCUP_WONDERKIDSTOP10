@@ -1,7 +1,7 @@
 {
   "banco_de_dados": {
-    "usuario": "postgres",
-    "senha": "root",
+    "usuario": "seu usuario",
+    "senha": "sua senha do bd",
     "host": "localhost",
     "porta": 5432,
     "nome_banco": "copa_2026"
