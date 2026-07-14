@@ -1,0 +1,12 @@
+{
+  "banco_de_dados": {
+    "usuario": "postgres",
+    "senha": "root",
+    "host": "localhost",
+    "porta": 5432,
+    "nome_banco": "copa_2026"
+  },
+  "arquivos": {
+    "nome_csv_bruto": "fifa_world_cup_2026_player_performance.csv"
+  }
+}
