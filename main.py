@@ -37,35 +37,24 @@ class PipelineCopa:
         logging.info(f"Iniciando a transformação e agregação de dados para: {pais}...")
         
         df_limpo = df.copy()
-        
-        # 1. Tratamento de Nulos
         df_limpo['goals'] = df_limpo['goals'].fillna(0)
         df_limpo['assists'] = df_limpo['assists'].fillna(0)
         
-        # 2. As Peneiras (Filtros)
         filtro_idade = (df_limpo['age'] >= 18) & (df_limpo['age'] <= 23)
         filtro_posicao = df_limpo['position'].isin(['Forward', 'Midfielder'])
         filtro_pais = df_limpo['team'].str.lower() == pais.lower().strip()
-        
-        # Corta a tabela deixando apenas os dados brutos do país escolhido
+
         base_filtrada = df_limpo[filtro_idade & filtro_posicao & filtro_pais].copy()
-        
-        # Trava de segurança: Se o país não tiver jovens promessas, devolve tabela vazia e para por aqui
+
         if base_filtrada.empty:
             return pd.DataFrame()
         
-        # 3. O COMPACTADOR (Groupby)
-        # Escolhemos quais colunas definem a "Identidade" do jogador (não mudam de partida para partida)
         identidade_jogador = ['player_id', 'player_name', 'age', 'team', 'position']
         
-        # Esmagamos as linhas e pedimos para SOMAR os gols e assistências
         wonderkids = base_filtrada.groupby(identidade_jogador, as_index=False)[['goals', 'assists']].sum()
         
-        # 4. Cálculos Pós-Compactação
-        # Agora sim, calculamos a participação total na Copa
         wonderkids['participacao_por_gols'] = wonderkids['goals'] + wonderkids['assists']
         
-        # 5. Ordenação e Top 10
         wonderkids = wonderkids.sort_values(by='participacao_por_gols', ascending=False)
         tabela_final = wonderkids.head(10)
         
@@ -82,18 +71,13 @@ class PipelineCopa:
         except Exception as e:
             logging.error(f"❌ Erro ao carregar dados no banco de dados: {e}")
 
-# ==========================================
-# PAINEL DE CONTROLE 
-# ==========================================
 if __name__ == "__main__":
     logging_setup()
     config_path = Path("config.json")
     pipeline = PipelineCopa(config_path)
    
-    # Entrada Humana
     pais_escolhido = input("\nDigite o país que deseja pesquisar (Ex: Brazil, Spain, Japan): ")
     
-    # Execução da Esteira
     dado_bruto = pipeline.extrair_dados()
     dado_transformado = pipeline.transformar_dados(dado_bruto, pais=pais_escolhido) 
  
