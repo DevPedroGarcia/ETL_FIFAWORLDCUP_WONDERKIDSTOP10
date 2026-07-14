@@ -4,6 +4,7 @@
 ![Pandas](https://img.shields.io/badge/Pandas-Data_Processing-150458?logo=pandas)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-336791?logo=postgresql)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-Data_Viz-orange)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-F37626?logo=jupyter&logoColor=white)
 
 ## 📌 Sobre o Projeto
 Este projeto é um pipeline completo de Engenharia e Análise de Dados. O objetivo da aplicação é extrair dados transacionais de partidas da Copa do Mundo, processar essas informações, agregar as estatísticas individuais dos jogadores e encontrar as maiores promessas do futebol mundial (**Wonderkids** — jogadores entre 18 e 23 anos com alto índice de participações em gols).
